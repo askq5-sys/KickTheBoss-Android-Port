@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/ru'); sys.path.insert(0,'/tmp/claude-0/tr')
+import sys; sys.path.insert(0,'/tmp/ktb-work/ru'); sys.path.insert(0,'/tmp/ktb-work/tr')
 from ta import *; import ru, os
 def split_row(line):
     pieces=line.split(','); out=[]; cur=None
@@ -26,7 +26,7 @@ def patch(fn, setter, out_dir):
 def put(f,c,v):
     while len(f)<=c: f.append('')
     f[c]=q(v)
-OUT='/tmp/claude-0/ru/out'
+OUT='/tmp/ktb-work/ru/out'
 # hints
 def s_h(i,f,m):
     if i==0: return

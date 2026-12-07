@@ -1,5 +1,5 @@
-import sys,struct; sys.path.insert(0,'/tmp/claude-0/u4'); from sf import *
-SRC='/tmp/claude-0/gd/assets/bin/Data/mainData'
+import sys,struct; sys.path.insert(0,'/tmp/ktb-work/u4'); from sf import *
+SRC='/tmp/ktb-work/gd/assets/bin/Data/mainData'
 d=open(SRC,'rb').read(); s=SF(d); O={o['pid']:o for o in s.objs}
 objs={o['pid']:[o['tid'],o['cid'],bytearray(s.data(o))] for o in s.objs}
 def go_parse(b):
@@ -54,5 +54,5 @@ head=bytearray(d[:s.obj_table_off-4])+struct.pack('<I',len(pids))+table+d[s.next
 meta_size=len(head)-20; doff=max(s.data_off,(len(head)+15)&~15)
 out=head+b'\0'*(doff-len(head))+body
 struct.pack_into('>IIII',out,0,meta_size,len(out),9,doff)
-open('/tmp/claude-0/ru/out/mainData','wb').write(out)
+open('/tmp/ktb-work/ru/out/mainData','wb').write(out)
 s2=SF(out); print('ok',s2.nobj,s2.data_off,len(out), gR,cR,gC,cC)

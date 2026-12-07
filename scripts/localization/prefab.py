@@ -1,6 +1,6 @@
-import sys, struct; sys.path.insert(0,'/tmp/claude-0/u4'); from sf import *
+import sys, struct; sys.path.insert(0,'/tmp/ktb-work/u4'); from sf import *
 FN='ba4c3803e66ef48d990ccbd626b5d502'
-d=open('/tmp/claude-0/gd/assets/bin/Data/'+FN,'rb').read(); s=SF(d); O={o['pid']:o for o in s.objs}
+d=open('/tmp/ktb-work/gd/assets/bin/Data/'+FN,'rb').read(); s=SF(d); O={o['pid']:o for o in s.objs}
 def D(pid): return bytearray(s.data(O[pid]))
 objs={o['pid']:(o['tid'],o['cid'],D(o['pid'])) for o in s.objs}
 # new grid
@@ -46,5 +46,5 @@ head=bytearray(d[:s.obj_table_off-4])+struct.pack('<I',len(pids))+table+d[s.next
 meta_size=len(head)-20; assert len(head)<=s.data_off
 out=head+b'\0'*(s.data_off-len(head))+body
 struct.pack_into('>II',out,0,meta_size,len(out))
-open('/tmp/claude-0/ru/out/'+FN,'wb').write(out)
+open('/tmp/ktb-work/ru/out/'+FN,'wb').write(out)
 s2=SF(out); print(s2.nobj, s2.externals, len(out))

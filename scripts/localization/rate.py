@@ -1,6 +1,6 @@
 from PIL import Image, ImageDraw, ImageFont
 import numpy as np, cv2
-SRC='/tmp/claude-0/u4/tex/24_HUDMaterial2.png'
+SRC='/tmp/ktb-work/u4/tex/24_HUDMaterial2.png'
 im=np.array(Image.open(SRC).convert('RGBA'))
 LIB='/usr/share/fonts/truetype/liberation/'
 def fix(im, x0, x1, y0, y1, text):
@@ -28,5 +28,5 @@ def fix(im, x0, x1, y0, y1, text):
     im[y0-4:y1+4, x0-4:x1+4]=(np.clip(base,0,1)*255+0.5).astype(np.uint8)
 fix(im,35,128,953,981,'ОЦЕНИ!')
 fix(im,208,302,953,981,'ОЦЕНИ!')
-Image.fromarray(im).save('/tmp/claude-0/ru/hud2_new.png')
-c=Image.fromarray(im).crop((0,890,340,1024)); bg=Image.new('RGBA',c.size,(90,140,90,255)); bg.alpha_composite(c); bg.resize((c.width*3,c.height*3),Image.LANCZOS).save('/tmp/claude-0/ru/rate_new.png')
+Image.fromarray(im).save('/tmp/ktb-work/ru/hud2_new.png')
+c=Image.fromarray(im).crop((0,890,340,1024)); bg=Image.new('RGBA',c.size,(90,140,90,255)); bg.alpha_composite(c); bg.resize((c.width*3,c.height*3),Image.LANCZOS).save('/tmp/ktb-work/ru/rate_new.png')

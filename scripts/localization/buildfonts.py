@@ -1,6 +1,6 @@
 import sys, re, numpy as np, pickle
-sys.path.insert(0,'/tmp/claude-0/ru'); from glyph import *; from cmp2 import CFG, make
-CH=[chr(c) for c in range(0x410,0x450)]+['Ё','ё','—']
+sys.path.insert(0,'/tmp/ktb-work/ru'); from glyph import *; from cmp2 import CFG, make
+CH=[chr(c) for c in range(0x410,0x450)]+['Ё','ё','-']
 def pack(occ, sizes):
     H,W=occ.shape; occ=occ.copy(); pos={}
     order=sorted(sizes,key=lambda k:-sizes[k][1])
@@ -21,7 +21,7 @@ for name in CFG:
     glyphs={}
     for c in CH:
         src=c.upper() if name=='stencil' else c
-        if name=='stencil' and c=='—': src=c
+        if name=='stencil' and c=='-': src=c
         glyphs[ord(c)]=render_glyph3(path,w,sz,src,com['base'],col,eff,sx,st)
     a=np.array(im); occ=a[...,3]>0
     for g in ch.values(): occ[g['y']:g['y']+g['height'],g['x']:g['x']+g['width']]=True
@@ -42,6 +42,6 @@ for name in CFG:
     n=sum(1 for l in L if l.startswith('char '))
     L=[re.sub(r'chars count=\d+',f'chars count={n}',l) for l in L]
     L=[re.sub(r'scaleH=\d+',f'scaleH={newH}',l) for l in L]
-    out[name]=(img,'\n'.join(L)); img.save(f'/tmp/claude-0/ru/atlas_{name}.png')
+    out[name]=(img,'\n'.join(L)); img.save(f'/tmp/ktb-work/ru/atlas_{name}.png')
     print(name, 'H',H0,'->',newH, 'glyphs',len(lines))
-pickle.dump({k:(np.array(v[0]),v[1]) for k,v in out.items()},open('/tmp/claude-0/ru/fonts.pkl','wb'))
+pickle.dump({k:(np.array(v[0]),v[1]) for k,v in out.items()},open('/tmp/ktb-work/ru/fonts.pkl','wb'))

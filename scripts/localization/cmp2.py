@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/ru'); from glyph import *
+import sys; sys.path.insert(0,'/tmp/ktb-work/ru'); from glyph import *
 LIB='/usr/share/fonts/truetype/liberation/'
 CFG={ # path, wght, color, effect, fit_ref, stencil gap
  'arial':(LIB+'LiberationSans-Bold.ttf',None,(17,17,17),'bevel','x',0),
@@ -27,4 +27,4 @@ if __name__=='__main__':
         rows.append(compose(E,'Hello, World! Aag Boss' if name!='stencil' else 'HELLO, WORLD! AAG BOSS')); rows.append(compose(ent,txt)); print(name,sz,round(sx,3))
     W=max(r.width for r in rows); out=Image.new('RGB',(W,sum(r.height for r in rows)),(255,255,255)); y=0
     for r in rows: out.paste(r,(0,y)); y+=r.height
-    out.save('/tmp/claude-0/ru/cmp_all.png')
+    out.save('/tmp/ktb-work/ru/cmp_all.png')

@@ -1,0 +1,17 @@
+.venv/
+.venv-release/
+.build/
+.build-cache/
+dist/
+build/
+*.spec
+__pycache__/
+*.pyc
+payload/*.apk
+payload/*.zip
+tools/*.exe
+tools/*.jar
+tools/*.dll
+tools/jre/
+*.p12
+*password*.txt

@@ -1,5 +1,5 @@
-import sys, struct; sys.path.insert(0,'/tmp/claude-0/u4'); from sf import *
-DATA='/tmp/claude-0/gd/assets/bin/Data/'
+import sys, struct; sys.path.insert(0,'/tmp/ktb-work/u4'); from sf import *
+DATA='/tmp/ktb-work/gd/assets/bin/Data/'
 def rewrite(path, repl):  # repl: pid -> new bytes
     d=open(path,'rb').read(); s=SF(d)
     out=bytearray(d[:s.data_off]); body=bytearray()

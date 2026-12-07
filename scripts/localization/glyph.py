@@ -1,6 +1,6 @@
 import re, numpy as np
 from PIL import Image, ImageFont, ImageDraw, ImageFilter
-TEX='/tmp/claude-0/u4/tex/'
+TEX='/tmp/ktb-work/u4/tex/'
 FONTS={ # name: (png, fnt)
  'arial':('26_FontBlackArialBevel','FontBlackArialBevel'),
  'stencil':('34_FontBrownStencil','FontBrownStencil'),
@@ -9,14 +9,14 @@ FONTS={ # name: (png, fnt)
  'papyrus':('27_FontPapyrusBlack','FontPapyrusBlack'),
 }
 def load(name):
-    png,fn=FONTS[name]; im=Image.open(TEX+png+'.png').convert('RGBA'); t=open('/tmp/claude-0/fnt_%s.txt'%fn).read()
+    png,fn=FONTS[name]; im=Image.open(TEX+png+'.png').convert('RGBA'); t=open('/tmp/ktb-work/fnt_%s.txt'%fn).read()
     ch={}
     for line in t.splitlines():
         if line.startswith('char '):
             kv=dict(re.findall(r'(\w+)=(-?\d+)',line)); ch[int(kv['id'])]={k:int(v) for k,v in kv.items()}
     com=dict(re.findall(r'(\w+)=(-?\d+)',[l for l in t.splitlines() if l.startswith('common')][0]))
     return im,t,ch,{k:int(v) for k,v in com.items()}
-GF='/tmp/claude-0/gf/gfonts/ofl/'
+GF='/tmp/ktb-work/gf/gfonts/ofl/'
 def ttf(path,size,wght=None):
     f=ImageFont.truetype(path,size)
     if wght is not None:

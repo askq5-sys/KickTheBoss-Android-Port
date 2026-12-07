@@ -1,5 +1,5 @@
 import sys,struct,numpy as np,pickle
-sys.path.insert(0,'/tmp/claude-0/ru'); from glyph import *; from tk2d import *
+sys.path.insert(0,'/tmp/ktb-work/ru'); from glyph import *; from tk2d import *
 from cmp2 import CFG
 from PIL import Image
 path,w,col,eff,ref,st=CFG['stencil']
@@ -27,9 +27,9 @@ for k,cv in cvs.items():
     L[k]=cv.crop((xs.min(),top,xs.max()+1,bot))
 cap_center=(cap_top+base_y)/2-top      # in label pixels from the top
 for k,v in L.items(): print(k,v.size)
-s=SF(open('/tmp/claude-0/sharedassets0.assets','rb').read()); O={o['pid']:o for o in s.objs}
+s=SF(open('/tmp/ktb-work/sharedassets0.assets','rb').read()); O={o['pid']:o for o in s.objs}
 b=bytes(s.data(O[425])); cnt,defs,end=parse(b)
-atlas=np.array(Image.open('/tmp/claude-0/u4/tex/29_atlas0.png').convert('RGBA'))
+atlas=np.array(Image.open('/tmp/ktb-work/u4/tex/29_atlas0.png').convert('RGBA'))
 occ=atlas[...,3]>0
 for D in defs:
     uv=np.array([struct.unpack_from('<2f',b,D['uv_off']+4+8*i) for i in range(D['nuv'])])*1024
@@ -43,9 +43,9 @@ for k,im in L.items():
     ys,xs=np.nonzero(S==0); j=np.lexsort((xs,ys))[0]; y,x=ys[j]+2,xs[j]+2
     occ[y-2:y+im.height+2,x-2:x+im.width+2]=True; place[k]=(x,y)
     atlas[y:y+im.height,x:x+im.width]=np.array(im)
-Image.fromarray(atlas).save('/tmp/claude-0/ru/atlas29_new.png')
-pickle.dump((place,{k:v.size for k,v in L.items()},cap_center),open('/tmp/claude-0/ru/tabs.pkl','wb'))
+Image.fromarray(atlas).save('/tmp/ktb-work/ru/atlas29_new.png')
+pickle.dump((place,{k:v.size for k,v in L.items()},cap_center),open('/tmp/ktb-work/ru/tabs.pkl','wb'))
 prev=Image.new('RGBA',(420,60),(150,95,50,255)); x=5
 for k,im in L.items(): prev.alpha_composite(im,(x,20)); x+=im.width+20
-prev.resize((1260,180),Image.LANCZOS).save('/tmp/claude-0/ru/tabs_prev.png')
+prev.resize((1260,180),Image.LANCZOS).save('/tmp/ktb-work/ru/tabs_prev.png')
 print('cap_center',cap_center)

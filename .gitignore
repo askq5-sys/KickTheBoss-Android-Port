@@ -1,0 +1,22 @@
+*.apk
+*.aab
+*.jks
+*.keystore
+*.log
+__pycache__/
+.gradle/
+build/
+local.properties
+
+# Local builds and private files
+*.apk
+*.jks
+*.keystore
+*.p12
+*.pyc
+__pycache__/
+.venv/
+.venv-release/
+.build/
+.build-cache/
+dist/

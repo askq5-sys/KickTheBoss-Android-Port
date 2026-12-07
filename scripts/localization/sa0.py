@@ -1,8 +1,8 @@
 import sys, struct, pickle, numpy as np, os
-sys.path.insert(0,'/tmp/claude-0/u4'); from sf import *
+sys.path.insert(0,'/tmp/ktb-work/u4'); from sf import *
 from PIL import Image
-d=open('/tmp/claude-0/sharedassets0.assets','rb').read(); s=SF(d); O={o['pid']:o for o in s.objs}
-D=pickle.load(open('/tmp/claude-0/ru/fonts.pkl','rb'))
+d=open('/tmp/ktb-work/sharedassets0.assets','rb').read(); s=SF(d); O={o['pid']:o for o in s.objs}
+D=pickle.load(open('/tmp/ktb-work/ru/fonts.pkl','rb'))
 TEXP={'arial':26,'papyrus':27,'stencil':34,'typew':35,'cooper':37}
 FNTP={'arial':42,'stencil':44,'cooper':45,'typew':46,'papyrus':50}
 new={}
@@ -25,9 +25,9 @@ for k,(arr,txt) in D.items():
     tb=txt.encode(); body=struct.pack('<I',len(tb))+tb; body+=b'\0'*((-len(body))%4)
     new[FNTP[k]]=b[:p]+body+b[q:]
 # RU flag: its own 128x128 texture (pid 436) + material (pid 437); the store atlas has no unused space
-ru=np.array(Image.open('/tmp/claude-0/u4/tex/StoreMaterial_ru.png').convert('RGBA'))
+ru=np.array(Image.open('/tmp/ktb-work/u4/tex/StoreMaterial_ru.png').convert('RGBA'))
 fl=np.zeros((128,128,4),np.uint8); fl[0:74,0:105]=ru[89:163,376:481]
-Image.fromarray(fl).save('/tmp/claude-0/ru/ruflag_tex.png')
+Image.fromarray(fl).save('/tmp/ktb-work/ru/ruflag_tex.png')
 b=bytes(s.data(O[36])); t=parse_tex(b); n,p=cstr_aligned(b,0)
 nm=b'RuFlag'; nmb=struct.pack('<I',len(nm))+nm; nmb+=b'\0'*((-len(nmb))%4)
 raw=fl[::-1].tobytes()
@@ -39,9 +39,9 @@ MAT=bytearray(nmb+bytes(mb[mp:]))
 k=MAT.index(struct.pack('<ii',0,36)); struct.pack_into('<ii',MAT,k,0,436)
 ADD=[(436,O[36]['tid'],28,TEX),(437,O[18]['tid'],21,bytes(MAT))]
 # RU "ОЦЕНИ!" button: own 512x128 texture (pid 438) + material (pid 439, a copy of HUDMaterial2's)
-h2=np.array(Image.open('/tmp/claude-0/ru/hud2_new.png').convert('RGBA'))
+h2=np.array(Image.open('/tmp/ktb-work/ru/hud2_new.png').convert('RGBA'))
 rt=np.zeros((128,512,4),np.uint8); rt[10:128,0:346]=h2[906:1024,0:346]
-Image.fromarray(rt).save('/tmp/claude-0/ru/rurate_tex.png')
+Image.fromarray(rt).save('/tmp/ktb-work/ru/rurate_tex.png')
 nm=b'RuRate'; nmb=struct.pack('<I',len(nm))+nm; nmb+=b'\0'*((-len(nmb))%4)
 raw=rt[::-1].tobytes(); hdr=bytearray(b[p:t['data_off']-4]); struct.pack_into('<iii',hdr,0,512,128,len(raw))
 TEX2=nmb+bytes(hdr)+struct.pack('<I',len(raw))+raw+b[t['data_off']+t['data_len']:]
@@ -49,9 +49,9 @@ mb=bytearray(s.data(O[16])); mn,mp=cstr_aligned(mb,0)
 nm=b'RuRateMaterial'; nmb=struct.pack('<I',len(nm))+nm; nmb+=b'\0'*((-len(nmb))%4)
 MAT2=bytearray(nmb+bytes(mb[mp:])); k=MAT2.index(struct.pack('<ii',0,24)); struct.pack_into('<ii',MAT2,k,0,438)
 ADD+=[(438,O[36]['tid'],28,TEX2),(439,O[16]['tid'],21,bytes(MAT2))]
-import sys as _s; _s.path.insert(0,'/tmp/claude-0/ru'); from tabdefs import build as _tb
+import sys as _s; _s.path.insert(0,'/tmp/ktb-work/ru'); from tabdefs import build as _tb
 new[425]=_tb(bytes(s.data(O[425])))
-new[29]=tex_replace(29,np.array(Image.open('/tmp/claude-0/ru/atlas29_new.png').convert('RGBA')))
+new[29]=tex_replace(29,np.array(Image.open('/tmp/ktb-work/ru/atlas29_new.png').convert('RGBA')))
 # rebuild
 body=bytearray(); table={}
 for o in sorted(s.objs,key=lambda o:o['start']):
@@ -65,10 +65,10 @@ meta=bytearray(d[:s.obj_table_off-4])+struct.pack('<I',len(table))+tb+d[s.next_o
 doff=(len(meta)+15)&~15
 out=meta+b'\0'*(doff-len(meta))+body
 struct.pack_into('>IIII',out,0,len(meta)-20,len(out),9,doff)
-os.makedirs('/tmp/claude-0/ru/out',exist_ok=True)
-open('/tmp/claude-0/ru/out/sharedassets0.assets','wb').write(out)
+os.makedirs('/tmp/ktb-work/ru/out',exist_ok=True)
+open('/tmp/ktb-work/ru/out/sharedassets0.assets','wb').write(out)
 for i in range(0,len(out),1<<20):
-    open(f'/tmp/claude-0/ru/out/sharedassets0.assets.split{i>>20}','wb').write(out[i:i+(1<<20)])
+    open(f'/tmp/ktb-work/ru/out/sharedassets0.assets.split{i>>20}','wb').write(out[i:i+(1<<20)])
 print(len(d),'->',len(out), 'splits', (len(out)+(1<<20)-1)>>20)
 # verify parse
 s2=SF(out)

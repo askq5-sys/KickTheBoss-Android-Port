@@ -1,6 +1,6 @@
-import sys,struct,pickle; sys.path.insert(0,'/tmp/claude-0/ru'); from tk2d import *
+import sys,struct,pickle; sys.path.insert(0,'/tmp/ktb-work/ru'); from tk2d import *
 def build(b):
-    place,sizes,capc=pickle.load(open('/tmp/claude-0/ru/tabs.pkl','rb'))
+    place,sizes,capc=pickle.load(open('/tmp/ktb-work/ru/tabs.pkl','rb'))
     cnt,defs,end=parse(b)
     D=[d for d in defs if d['name']==b'menuWeaponButton'][0]
     tpl=b[D['start']:D['end']]; n,q0=rd_str(tpl,0); rest=tpl[q0:]

@@ -6,7 +6,7 @@ def comp(n):
     raw=z.read(n)
     with tempfile.TemporaryDirectory() as d:
         p=os.path.join(d,'x'); open(p,'wb').write(raw)
-        subprocess.run(['/tmp/claude-0/zopfli/zopfli','--deflate','--i15',p],check=True)
+        subprocess.run(['/tmp/ktb-work/zopfli/zopfli','--deflate','--i15',p],check=True)
         c=open(p+'.deflate','rb').read()
     assert zlib.decompress(c,-15)==raw
     z9=zlib.compressobj(9,zlib.DEFLATED,-15); c9=z9.compress(raw)+z9.flush()

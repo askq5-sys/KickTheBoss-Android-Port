@@ -1,5 +1,5 @@
-import sys,struct; sys.path.insert(0,'/tmp/claude-0/u4'); from sf import *
-d=open('/tmp/claude-0/gd/assets/bin/Data/mainData','rb').read(); s=SF(d); O={o['pid']:o for o in s.objs}
+import sys,struct; sys.path.insert(0,'/tmp/ktb-work/u4'); from sf import *
+d=open('/tmp/ktb-work/gd/assets/bin/Data/mainData','rb').read(); s=SF(d); O={o['pid']:o for o in s.objs}
 def go(pid):
     b=bytes(s.data(O[pid])); n,=struct.unpack_from('<I',b,0); comps=[struct.unpack_from('<iii',b,4+12*i) for i in range(n)]
     name,_=cstr_aligned(b,4+12*n+4); return comps,name.decode(errors='replace')

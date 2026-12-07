@@ -1,11 +1,11 @@
-import sys,struct,glob,os,numpy as np; sys.path.insert(0,'/tmp/claude-0/u4'); from sf import *
-D='/tmp/claude-0/gd/assets/bin/Data/'
+import sys,struct,glob,os,numpy as np; sys.path.insert(0,'/tmp/ktb-work/u4'); from sf import *
+D='/tmp/ktb-work/gd/assets/bin/Data/'
 files=[f for f in glob.glob(D+'*') if os.path.isfile(f) and '.split' not in f]
 blobs=[]
 for f in files:
     try: blobs.append(SF(open(f,'rb').read()))
     except Exception: pass
-blobs.append(SF(open('/tmp/claude-0/sharedassets0.assets','rb').read()))
+blobs.append(SF(open('/tmp/ktb-work/sharedassets0.assets','rb').read()))
 rects=set()
 def ok(v,s): return abs(v*s-round(v*s))<0.02
 for s in blobs:
@@ -21,4 +21,4 @@ for s in blobs:
 print(len(rects))
 hit=[r for r in rects if r[0]<113 and r[0]+r[2]>0 and r[1]<490 and r[1]+r[3]>408]
 print('rects over our slot:',hit[:20])
-import pickle; pickle.dump(rects,open('/tmp/claude-0/ru/rects.pkl','wb'))
+import pickle; pickle.dump(rects,open('/tmp/ktb-work/ru/rects.pkl','wb'))

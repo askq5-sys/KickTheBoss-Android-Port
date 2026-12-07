@@ -1,4 +1,4 @@
-import sys,struct; sys.path.insert(0,'/tmp/claude-0/u4'); from sf import *
+import sys,struct; sys.path.insert(0,'/tmp/ktb-work/u4'); from sf import *
 def rd_str(b,p):
     n,=struct.unpack_from('<I',b,p); v=b[p+4:p+4+n]; p=(p+4+n+3)&~3; return v,p
 def rd_arr(b,p,elem):
@@ -24,7 +24,7 @@ def parse(b):
         D=parse_def(b,p); defs.append(D); p=D['end']
     return cnt,defs,p
 if __name__=='__main__':
-    s=SF(open('/tmp/claude-0/sharedassets0.assets','rb').read()); O={o['pid']:o for o in s.objs}
+    s=SF(open('/tmp/ktb-work/sharedassets0.assets','rb').read()); O={o['pid']:o for o in s.objs}
     b=bytes(s.data(O[425])); cnt,defs,p=parse(b)
     print(cnt,p,len(b)); print(b[p:p+120].hex())
     for D in defs:
